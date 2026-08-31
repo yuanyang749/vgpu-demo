@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <title>vgpu 立体示例集</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <canvas id="stage"></canvas>
+
+    <header class="hud">
+      <p class="eyebrow">vgpu · WebGPU</p>
+      <h1 id="title">载入中</h1>
+      <p class="sub" id="subtitle"></p>
+    </header>
+
+    <nav id="picker" class="picker" aria-label="示例切换"></nav>
+
+    <footer class="hint">
+      <span>移动鼠标改变视角</span>
+    </footer>
+
+    <div id="status" class="status" hidden></div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
