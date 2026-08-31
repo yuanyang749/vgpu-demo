@@ -1,0 +1,28 @@
+---
+description: WebGPU / vGPU & Shader 规范开发闭环工作流
+globs: "**/*.{wgsl,glsl,ts,tsx}"
+alwaysApply: true
+---
+
+# WebGPU / vGPU & Shader 开发标准链路
+
+在开发、新增或重构 WebGPU / Shader（WGSL / GLSL）特效与渲染管线时，必须遵循以下标准闭环：
+
+## 1. 标准闭环工作流
+
+```
+[1. 搜索官方示例] → [2. 查看/拉取源码] → [3. 查阅 API 文档] → [4. 编码与性能剪枝] → [5. 静态校验与测试]
+```
+
+1. **检索官方成熟示例**：
+   - 优先通过 `user-vgpu` MCP 工具 `examples(operation: "search", query: "...")` 检索官方验证过的成熟算法（如流体、黑洞、辐射级联、FFT海洋、粒子计算等）。
+2. **查阅/拉取经过验证的源码**：
+   - 使用 MCP `examples(operation: "show" / "read")` 获取官方高质量 WGSL 算法实现、Buffer 数据布局与 BindGroup 结构。
+3. **精准解析 API 规范**：
+   - 使用 MCP `docs(operation: "search" / "resolve")` 查询 `vgpu` 最新类型化 API（`effect`, `surface`, `target`, `frame`, `compute` 等），避免误用旧版或废弃接口。
+4. **着色器编码与性能防护（防卡顿规范）**：
+   - **空间几何剪枝 (Early Bounds Check)**：光线步进 (Raymarching) 必须在进入核心空间包围盒前做范围初筛，吸积盘/流体之外的空间跳过高阶 3D 噪声与三角函数。
+   - **自适应步长与步数限制**：全屏片段步进控制在 40~60 步内，防止 Retina 2x 高分屏下 GPU 过载。
+   - **UI 异步解耦**：切换示例和重编译管线前通过 `requestAnimationFrame` 异步微任务让出主线程，防止阻塞 UI 动画。
+5. **着色器离线校验 (Static Check)**：
+   - 完成 WGSL 代码编写后，运行 `npx vgpu check` 进行离线静态语法与槽位校验。

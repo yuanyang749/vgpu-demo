@@ -77,6 +77,7 @@ function stop(): void {
   raf = 0;
   if (scene) {
     // 整个 device 一起释放，切换示例不会残留 GPU 资源
+    scene.instance.dispose?.();
     scene.gpu.dispose();
     scene = null;
   }
@@ -160,6 +161,9 @@ async function load(index: number): Promise<void> {
   heading.textContent = module.title;
   sub.textContent = module.subtitle;
   document.body.classList.toggle("is-light-theme", module.id === "ink");
+
+  // 让出主线程一帧，确保导航栏激活高光和滑块在着色器编译前立即丝滑启动动画
+  await new Promise((resolve) => requestAnimationFrame(resolve));
 
   if (!navigator.gpu) {
     showStatus(

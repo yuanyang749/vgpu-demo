@@ -19,7 +19,7 @@ struct Params {
 const RS: f32 = 1.0;          // 史瓦西半径 (Schwarzschild Radius)
 const R_ISCO: f32 = 3.0 * RS; // 最内稳定圆形轨道 (ISCO)
 const R_OUT: f32 = 9.5 * RS;  // 吸积盘外边界
-const MAX_STEPS: i32 = 80;
+const MAX_STEPS: i32 = 52;
 const STEP_SIZE: f32 = 0.18;
 
 // 程序化银河深空背景
@@ -37,9 +37,9 @@ fn backgroundStars(dir: vec3f) -> vec3f {
     stars = exp(-d * d * 220.0) * (0.4 + 0.6 * h.y);
   }
 
-  // 绚丽星云背景云雾
-  let neb1 = fbmSimplex2d(dir.xy * 2.0 + vec2f(0.5, -0.3), 4, 2.0, 0.5);
-  let neb2 = fbmSimplex2d(dir.yz * 2.5 + vec2f(-1.2, 0.8), 4, 2.0, 0.5);
+  // 绚丽星云背景云雾 (轻量 3 阶 FBM)
+  let neb1 = fbmSimplex2d(dir.xy * 2.0 + vec2f(0.5, -0.3), 3, 2.0, 0.5);
+  let neb2 = fbmSimplex2d(dir.yz * 2.5 + vec2f(-1.2, 0.8), 3, 2.0, 0.5);
   let nebulaColor = mix(
     vec3f(0.015, 0.03, 0.08),
     vec3f(0.12, 0.04, 0.18),
@@ -57,6 +57,9 @@ fn diskDensity(p: vec3f, r: f32) -> f32 {
 
   // 垂直高斯厚度：越往外越厚（几何厚吸积盘几何外扩）
   let diskHeight = 0.06 + (r - R_ISCO) * 0.025;
+  if (abs(p.y) > diskHeight * 2.8) {
+    return 0.0;
+  }
   let vertFalloff = exp(-0.5 * (p.y * p.y) / (diskHeight * diskHeight));
 
   // 径向平滑截断
@@ -164,21 +167,22 @@ fn fs_main(@location(0) uv: vec2f) -> @location(0) vec4f {
     let hVector = cross(p, rd);
     let h2 = dot(hVector, hVector);
     let bendForce = -1.5 * RS * h2 / (r * r * r * r * r);
-    let stepLen = max(0.08, min(0.35, r * 0.08));
+    let stepLen = max(0.09, min(0.38, r * 0.085));
 
     rd = normalize(rd + p * bendForce * stepLen);
     p = p + rd * stepLen;
 
-    // 4. 采样吸积盘密度与辐射
-    let rSample = length(p);
-    let dens = diskDensity(p, rSample);
-    if (dens > 0.001) {
-      let emit = diskEmission(p, rSample, rd, dens);
-      let stepAbsorption = exp(-dens * stepLen * 3.5);
-      diskAccum = diskAccum + emit * transmittance * (1.0 - stepAbsorption);
-      transmittance = transmittance * stepAbsorption;
-      if (transmittance < 0.01) {
-        break;
+    // 4. 采样吸积盘密度与辐射（仅在吸积盘空间盒内采样 3D 噪声）
+    if (r >= R_ISCO && r <= R_OUT && abs(p.y) < 0.32) {
+      let dens = diskDensity(p, r);
+      if (dens > 0.001) {
+        let emit = diskEmission(p, r, rd, dens);
+        let stepAbsorption = exp(-dens * stepLen * 3.5);
+        diskAccum = diskAccum + emit * transmittance * (1.0 - stepAbsorption);
+        transmittance = transmittance * stepAbsorption;
+        if (transmittance < 0.01) {
+          break;
+        }
       }
     }
   }
