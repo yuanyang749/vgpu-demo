@@ -12,13 +12,13 @@ import { ink } from "./examples/ink/index";
 import { initPickerGl } from "./lib/picker-gl";
 
 const MODULES: readonly ExampleModule[] = [
+  ink,
+  boids,
   aurora,
   lorenz,
   knot,
   menger,
-  boids,
   blackhole,
-  ink,
 ];
 
 const canvas = document.querySelector<HTMLCanvasElement>("#stage")!;

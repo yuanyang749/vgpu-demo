@@ -8,13 +8,13 @@
 
 | 示例 | 类别 | 技术要点 | 离屏渲染预览 |
 | :--- | :--- | :--- | :--- |
+| **Winter Plum & Snow** | 踏雪寻梅动效 | 冬日生宣雪景、苍劲铁骨老梅枝、红梅依次绽放舒展、金蕊吐芳、漫天飞雪与落英纷飞 | ![Ink](./output/ink.png) |
+| **Boids Flocking** | 群体智能仿真 | 4,096 实例化飞禽、分离/对齐/凝聚动力学、动态骨骼振翅与薄膜羽毛材质 | ![Boids](./output/boids.png) |
 | **Aurora Borealis** | 全屏特效 | 三层域扭曲 FBM 极光帘幕、星野银河、山脊剪影、水面菲涅尔镜像 | ![Aurora](./output/aurora.png) |
 | **Lorenz Attractor** | Compute 仿真 | 30,000 粒子 RK2 中点法演化、Storage Buffer 零回读、视口加色粒子光晕 | ![Lorenz](./output/lorenz.png) |
 | **Crystal Knot** | 参数化 3D 网格 | Parallel Transport 环面结几何流形、三通道色散折射与菲涅尔全反射 | ![Knot](./output/knot.png) |
 | **Menger Sponge** | 分形几何实例化 | 8,000 立方体实例化渲染、递归自相似镂空结构、程序化深度遮蔽 | ![Menger](./output/menger.png) |
-| **Boids Flocking** | 群体智能仿真 | 4,096 实例化飞禽、分离/对齐/凝聚动力学、动态骨骼振翅与薄膜羽毛材质 | ![Boids](./output/boids.png) |
 | **Black Hole** | 弯曲时空光线追踪 | 施瓦西测地线弯曲步进、相对论多普勒集束/红移、开普勒旋转等离子体吸积盘 | ![BlackHole](./output/blackhole.png) |
-| **Winter Plum & Snow** | 踏雪寻梅动效 | 冬日生宣雪景、苍劲铁骨老梅枝、红梅依次绽放舒展、金蕊吐芳、漫天飞雪与落英纷飞 | ![Ink](./output/ink.png) |
 
 ---
 
