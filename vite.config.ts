@@ -5,6 +5,7 @@ import wgslVitePlugin from "@vgpu/wgsl/loader-vite";
 // 无效着色器会被 vite build 原样打包通过，唯一的正确性门禁是
 // `npm run check`（vgpu check --require-validation）。
 export default defineConfig({
+  base: "./",
   plugins: [wgslVitePlugin({ minify: { whitespace: true, identifiers: "none" } })],
   server: { port: 5173, open: false },
 });
