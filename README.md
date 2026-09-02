@@ -1,5 +1,7 @@
 # vgpu 示例集（WebGPU Showcase）
 
+> 🌐 **在线体验 / Live Demo**：[https://yuanyang749.github.io/vgpu-demo/](https://yuanyang749.github.io/vgpu-demo/)
+
 一个基于 **vgpu**（Vercel Labs WebGPU 薄类型层）的**原创立体图形与着色器示例集**。全面涵盖全屏特效、Compute 粒子动力学、参数化三维曲面、实例化分形网格、群体智能仿真、广义相对论光线追踪以及 WebGL 硬件加速拟物交互。
 
 ---
