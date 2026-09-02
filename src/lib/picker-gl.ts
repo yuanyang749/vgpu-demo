@@ -331,10 +331,13 @@ export function initPickerGl(pickerEl: HTMLElement): PickerGlController {
       currentHover.h = targetHover.h;
       initialized = true;
     } else {
-      const speed = 0.16;
-      currentActive.x += (targetActive.x - currentActive.x) * speed;
+      const dx = targetActive.x - currentActive.x;
+      const dw = targetActive.w - currentActive.w;
+      // 轨道滚动时目标矩形会跳变，过小的跟随系数会让指示器看起来卡住
+      const speed = Math.abs(dx) + Math.abs(dw) > 48 ? 0.38 : 0.16;
+      currentActive.x += dx * speed;
       currentActive.y += (targetActive.y - currentActive.y) * speed;
-      currentActive.w += (targetActive.w - currentActive.w) * speed;
+      currentActive.w += dw * speed;
       currentActive.h += (targetActive.h - currentActive.h) * speed;
 
       currentHover.x += (targetHover.x - currentHover.x) * 0.22;

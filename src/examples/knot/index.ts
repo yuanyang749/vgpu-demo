@@ -58,6 +58,7 @@ export const knot: ExampleModule = {
             ctx.width / ctx.height,
             ctx.time,
             spin(ctx.time, 0.3, 0.45),
+            ctx.pointer,
           ),
         });
 

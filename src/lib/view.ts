@@ -26,8 +26,18 @@ export interface OrbitCameraOptions {
   readonly far?: number;
 }
 
+export interface PointerLook {
+  readonly x: number;
+  readonly y: number;
+}
+
 export interface OrbitCamera {
-  frame(aspect: number, time: number, model: Float32Array): FrameUniforms;
+  frame(
+    aspect: number,
+    time: number,
+    model: Float32Array,
+    pointer?: PointerLook,
+  ): FrameUniforms;
 }
 
 export function orbitCamera(options: OrbitCameraOptions = {}): OrbitCamera {
@@ -46,12 +56,23 @@ export function orbitCamera(options: OrbitCameraOptions = {}): OrbitCamera {
   const viewProjection = mat4.create();
 
   return {
-    frame(aspect: number, time: number, model: Float32Array): FrameUniforms {
-      const angle = time * orbitSpeed;
+    frame(
+      aspect: number,
+      time: number,
+      model: Float32Array,
+      pointer: PointerLook = { x: 0, y: 0 },
+    ): FrameUniforms {
+      const yaw = time * orbitSpeed + pointer.x * 1.15;
+      const maxElev = distance * 0.82;
+      const eyeY = Math.min(
+        maxElev,
+        Math.max(-maxElev, height - pointer.y * distance * 0.42),
+      );
+      const horiz = Math.sqrt(Math.max(0.35, distance * distance - eyeY * eyeY));
       const eye: [number, number, number] = [
-        Math.cos(angle) * distance,
-        height,
-        Math.sin(angle) * distance,
+        Math.cos(yaw) * horiz,
+        eyeY,
+        Math.sin(yaw) * horiz,
       ];
 
       mat4.lookAt(eye, target as [number, number, number], [0, 1, 0], view);

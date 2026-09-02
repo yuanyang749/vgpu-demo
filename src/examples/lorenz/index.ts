@@ -69,7 +69,7 @@ export const lorenz: ExampleModule = {
         simulate.dispatch(Math.ceil(COUNT / WORKGROUP));
 
         points.set({
-          frame: camera.frame(ctx.width / ctx.height, ctx.time, still()),
+          frame: camera.frame(ctx.width / ctx.height, ctx.time, still(), ctx.pointer),
         });
 
         current.pass({ target: ctx.target, clear: [0.012, 0.017, 0.04, 1] }, (p) => {

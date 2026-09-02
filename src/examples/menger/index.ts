@@ -72,6 +72,7 @@ export const menger: ExampleModule = {
             ctx.width / ctx.height,
             ctx.time,
             spin(ctx.time, 0.16, 0.28),
+            ctx.pointer,
           ),
         });
 

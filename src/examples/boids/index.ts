@@ -179,7 +179,12 @@ export const boids: ExampleModule = {
           boundaryRadius: 30.0,
         };
 
-        const frameData = camera.frame(ctx.width / ctx.height, ctx.time, still());
+        const frameData = camera.frame(
+          ctx.width / ctx.height,
+          ctx.time,
+          still(),
+          ctx.pointer,
+        );
 
         if (pingPong === 0) {
           simAtoB.set({ params: simParams });

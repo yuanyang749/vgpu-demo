@@ -72,6 +72,14 @@ function showStatus(title: string, body: string): void {
   statusBox.hidden = false;
 }
 
+function yieldToPaint(): Promise<void> {
+  return new Promise((resolve) => {
+    requestAnimationFrame(() => {
+      setTimeout(resolve, 0);
+    });
+  });
+}
+
 function stop(): void {
   cancelAnimationFrame(raf);
   raf = 0;
@@ -143,18 +151,23 @@ async function load(index: number): Promise<void> {
 
   stop();
   activeIndex = index;
-  pickerGl.setActive(index);
   picker.querySelectorAll("button").forEach((btn, i) => {
-    const isActive = i === index;
-    btn.classList.toggle("is-active", isActive);
-    if (isActive) {
-      btn.scrollIntoView({
-        behavior: "smooth",
-        inline: "center",
-        block: "nearest",
-      });
-    }
+    btn.classList.toggle("is-active", i === index);
   });
+  const activeBtn = picker.querySelectorAll("button")[index];
+  if (activeBtn instanceof HTMLElement) {
+    const track = activeBtn.parentElement;
+    if (track) {
+      const left = activeBtn.offsetLeft - (track.clientWidth - activeBtn.offsetWidth) / 2;
+      const max = Math.max(0, track.scrollWidth - track.clientWidth);
+      const next = Math.max(0, Math.min(max, left));
+      // 两端项居中会把轨道弹到边界，WebGL 滑块每帧追滚动位置就会抖
+      if (Math.abs(track.scrollLeft - next) > 2) {
+        track.scrollTo({ left: next, behavior: "smooth" });
+      }
+    }
+  }
+  pickerGl.setActive(index);
 
   const heading = document.querySelector<HTMLElement>("#title")!;
   const sub = document.querySelector<HTMLElement>("#subtitle")!;
@@ -162,8 +175,8 @@ async function load(index: number): Promise<void> {
   sub.textContent = module.subtitle;
   document.body.classList.toggle("is-light-theme", module.id === "ink");
 
-  // 让出主线程一帧，确保导航栏激活高光和滑块在着色器编译前立即丝滑启动动画
-  await new Promise((resolve) => requestAnimationFrame(resolve));
+  // 先让滑块和主题样式画完一帧，再编译新场景管线
+  await yieldToPaint();
 
   if (!navigator.gpu) {
     showStatus(

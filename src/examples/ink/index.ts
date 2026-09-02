@@ -101,13 +101,17 @@ export const ink: ExampleModule = {
           const isFadeOut = cycleTime >= FADE_OUT_TIME;
 
           chars.forEach((span, idx) => {
-            const isVisible = !isFadeOut && cycleTime >= CHAR_TIMES[idx];
-            span.classList.toggle("is-visible", isVisible);
+            span.classList.toggle(
+              "is-visible",
+              !isFadeOut && cycleTime >= CHAR_TIMES[idx],
+            );
           });
 
           if (sealWrapper) {
-            const isSealVisible = !isFadeOut && cycleTime >= SEAL_TIME;
-            sealWrapper.classList.toggle("is-visible", isSealVisible);
+            sealWrapper.classList.toggle(
+              "is-visible",
+              !isFadeOut && cycleTime >= SEAL_TIME,
+            );
           }
         }
 
